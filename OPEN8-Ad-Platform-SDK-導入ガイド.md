@@ -34,7 +34,6 @@ pod install
 ```
 
 ## フィードへ広告を設定
-### ObjectiveC
 Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きます。
 `-(BOOL)application:didFinishLaunchingWithOptions:`で以下サンプルを例にSDKを初期化して下さい。`<APP_KEY>`には株式会社オープンエイトより発行されたAPP KEYを設定します。
 
