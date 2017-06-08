@@ -1,0 +1,146 @@
+# はじめに
+
+本ドキュメントではOPEN8 Ad Platform SDKを導入し広告を表示するまでの手順をご説明します。
+
+# 対応環境
+iOS 8.0 以降に対応しています。
+
+# 必要環境
+- Objective-C又はSwiftで開発されたiOS8.0以降対応のアプリ
+- Xcode 8以降
+- 株式会社オープンエイトより発行されたApp Key
+
+# 導入の流れ
+## CocoaPods での導入の流れ
+1. SDKをインストールします。
+2. フィードに広告を設定します。
+
+## ダウンロードして導入の流れ（準備中）
+1. SDKをダウンロードします。
+2. XcodeにSDK、必要なframeworkを追加します。
+3. フィードに広告を設定します。
+
+# CocoaPodsでの導入の流れ
+## SDKのインストール
+CocoaPodsを利用した導入方法 をご説明します。Podfileに以下の行を追加して下さい。
+
+```
+pod 'OPEN8Ad'
+```
+
+OPEN8 Ad SDKをインストールします。
+```
+pod install
+```
+
+## フィードへ広告を設定
+### ObjectiveC
+Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きます。
+`-(BOOL)application:didFinishLaunchingWithOptions:`で以下サンプルを例にSDKを初期化して下さい。`<APP_KEY>`には株式会社オープンエイトより発行されたAPP KEYを設定します。
+
+```objc
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // ...
+    NSError *error = nil;
+    [[OEA sharedInstance] activateWithAppKey:@"<APP_KEY>" error:&error];
+    // ...
+}
+```
+
+次に広告を取得し表示します。以下例では、`UITableViewController`を継承した`YourTableViewController`クラスで広告を取得しています。
+
+```objc
+@import OPEN8Ad;
+
+@interface YourTableViewController ()
+
+// 広告取得で必要なオブジェクトをプロパティで保持しています。
+@property (nonatomic, strong) id <OEAInfeedAdManagerProtocol> manager;
+// 1 つの AdProvider は 1 つの広告枠に対応しています。
+// 広告枠が複数ある場合、ここを配列にして複数の AdProvider インスタンスを持つ必要があります。
+@property (nonatomic, strong) id <OEAInfeedAdProviderProtocol> adProvider;
+
+@end
+
+@implementation YourTableViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // 広告取得用のオブジェクトを生成します。
+    self.manager = [[OEA sharedInstance] createAdManager];
+    self.adProvider = [self.manager createAdProvider];
+    // 広告を取得します。非同期で広告取得処理が開始されます。
+    [self.adProvider fetchAd];
+}
+```
+
+- 広告の取得は、実際に広告が表示される画面より前の画面で行うことができます。その場合、広告の画面が表示された時に、素早く広告を表示できます。
+
+この例では広告を表示する`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。
+```objc
+// CellReuseIdentifer文字列を定義しています。
+static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    ...
+    // セルを登録します。
+    [self.tableView registerClass:[OEAInfeedAdTableViewCell class]
+           forCellReuseIdentifier:kAdCellIdentifier];
+}
+```
+
+`OEAInfeedAdTableViweCell`は`UITableViewCell`を継承した広告表示用のクラスです。 `-(UITableViewCell *)tableView:cellForRowAtIndexPath:`で生成し返して下さい。
+
+```objc
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell;
+    // 現在のindexPathにおいて広告を表示すべきか判定を行います。
+    // この例では-(BOOL)isAdCellAtIndexPath:メソッドで判定できるものとします。
+    if ([self isAdCellAtIndexPath:indexPath]) {
+        // 広告の表示処理を行うため、登録されている広告セルを取得します。
+        cell = [tableView dequeueReusableCellWithIdentifier:kAdCellIdentifier
+                                               forIndexPath:indexPath];
+        // 広告の準備が整っているか確認します。
+        if (self.adProvider.ad) {
+            // 広告が準備できているため、表示設定をします。
+            [self.manager bindAdProvider:self.adProvider
+                                  toCell:(OEAInfeedAdTableViewCell *)cell
+                             onTableView:self.tableView];
+            cell.hidden = NO;
+        }
+        else {
+            // 広告が準備できていないため、非表示にします。
+            cell.hidden = YES;
+        }
+    }
+    else {
+        // 広告以外のセルの処理を行って下さい。
+        cell = [tableView dequeueReusableCellWithIdentifier:@"CellIdentifier"
+                                               forIndexPath:indexPath];
+        ...
+    }
+    return cell;
+}
+```
+
+広告の取得にはサーバーとの通信が発生します。そのため、`- (UITableViewCell *)tableView:cellForRowAtIndexPath:`が呼び出された後に広告の準備が整うことがあります。
+広告取得の通知を受け取るには、`OEAInfeedAdProviderDelegate` プロトコルを実装する必要があります。広告取得後は`TableView`をリロードして下さい。
+
+```objc
+@interface YourTableViewController () <OEAInfeedAdProviderDelegate>
+
+@end
+
+- (void)viewDidLoad {
+    // ...
+    self.adProvider = [self.manager createAdProvider];
+    // 広告取得通知は各 adProvider から送られます。
+    self.adProvider.delegate = self;
+    // ...
+}
+
+- (void)adProviderDidFetchAd:(id<OEAInfeedAdProviderProtocol>)adProvider {
+    [self.tableView reloadData];
+}
+```
