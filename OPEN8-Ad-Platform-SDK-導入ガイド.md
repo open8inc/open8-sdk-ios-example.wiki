@@ -80,7 +80,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    ...
+    // ...
     // セルを登録します。
     [self.tableView registerClass:[OEAInfeedAdTableViewCell class]
            forCellReuseIdentifier:kAdCellIdentifier];
@@ -108,7 +108,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
         // 広告以外のセルの処理を行って下さい。
         cell = [tableView dequeueReusableCellWithIdentifier:@"CellIdentifier"
                                                forIndexPath:indexPath];
-        ...
+        // ...
     }
     return cell;
 }
