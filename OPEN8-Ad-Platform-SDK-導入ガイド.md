@@ -68,8 +68,6 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
     // 広告取得用のオブジェクトを生成します。
     self.manager = [[OEA sharedInstance] createAdManager];
     self.adProvider = [self.manager createAdProvider];
-    // 広告を取得します。非同期で広告取得処理が開始されます。
-    [self.adProvider fetchAd];
 }
 ```
 
