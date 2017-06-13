@@ -115,7 +115,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 ```
 
 広告の取得にはサーバーとの通信が発生します。そのため、`- (UITableViewCell *)tableView:cellForRowAtIndexPath:`が呼び出された後に広告の準備が整うことがあります。
-広告取得の通知を受け取るには、`OEAInfeedAdProviderDelegate` プロトコルを実装する必要があります。広告取得後は`TableView`をリロードして下さい。
+広告取得の通知を`OEAInfeedAdProviderDelegate` プロトコルから受け取り、広告取得後に`TableView`をリロードして下さい。
 
 ```objc
 @interface YourTableViewController () <OEAInfeedAdProviderDelegate>
