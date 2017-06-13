@@ -41,7 +41,7 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // ...
     NSError *error = nil;
-    [[OEA sharedInstance] activateWithAppKey:@"<APP_KEY>" error:&error];
+    [[OEA sharedInstance] activateWithAppKey:@"<APP_KEY>" option:nil error:&error];
     // ...
 }
 ```
