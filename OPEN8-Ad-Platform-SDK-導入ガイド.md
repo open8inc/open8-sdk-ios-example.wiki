@@ -100,18 +100,11 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
         // 広告の表示処理を行うため、登録されている広告セルを取得します。
         cell = [tableView dequeueReusableCellWithIdentifier:kAdCellIdentifier
                                                forIndexPath:indexPath];
-        // 広告の準備が整っているか確認します。
-        if (self.adProvider.ad) {
-            // 広告が準備できているため、表示設定をします。
-            [self.manager bindAdProvider:self.adProvider
-                                  toCell:(OEAInfeedAdTableViewCell *)cell
-                             onTableView:self.tableView];
-            cell.hidden = NO;
-        }
-        else {
-            // 広告が準備できていないため、非表示にします。
-            cell.hidden = YES;
-        }
+        // 広告が準備できているため、表示設定をします。
+        [self.manager bindAdProvider:self.adProvider
+                              toCell:(OEAInfeedAdTableViewCell *)cell
+                         onTableView:self.tableView];
+        cell.hidden = (self.adProvider.ad == nil);
     }
     else {
         // 広告以外のセルの処理を行って下さい。
