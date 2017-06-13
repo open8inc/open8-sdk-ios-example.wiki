@@ -130,7 +130,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
     // ...
 }
 
-- (void)adProviderDidFetchAd:(id<OEAInfeedAdProviderProtocol>)adProvider {
+- (void)didFetchAdWithAdProvider:(id<OEAInfeedAdProviderProtocol>)adProvider {
     [self.tableView reloadData];
 }
 ```
