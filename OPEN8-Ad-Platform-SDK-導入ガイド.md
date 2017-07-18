@@ -102,6 +102,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
         [self.manager bindAdProvider:self.adProvider
                               toCell:(OEAInfeedAdTableViewCell *)cell
                          onTableView:self.tableView];
+        // 広告がない場合、セルを非表示にします。
         cell.hidden = (self.adProvider.ad == nil);
     }
     else {
