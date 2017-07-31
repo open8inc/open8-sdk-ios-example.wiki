@@ -69,6 +69,8 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
     // 広告取得用のオブジェクトを生成します。
     self.manager = [[OEA sharedInstance] createAdManager];
     self.adProvider = [self.manager createAdProvider];
+    // OPEN8よりエリアの指定があった場合は、以下のように設定して下さい。
+    // self.adProvider = [self.manager createAdProviderWithArea:@"指定されたエリア名"];
 }
 ```
 
