@@ -135,3 +135,37 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
     [self.tableView reloadData];
 }
 ```
+
+## 設定可能なオプション
+以下の設定は、アプリ起動時に行います。アプリの実行途中で変更することは出来ません。
+
+### OEAOptionEnableInAppWebViewKey - Safari アプリを立ち上げる代わりにアプリ内ブラウザを使用する（iOS9 以上）
+広告の詳細ページや info ページを表示する際、Safari を立ち上げる代わりにアプリ内ブラウザを使用する事ができます。
+この設定を有効にするには、`OEAOptionEnableInAppWebViewKey` キーに対して `@YES` を設定して下さい。
+※ デフォルト値は @NO で、 Safari が立ち上がります。
+※ iOS9 で実装された `SFSafariViewController` を利用しています。 iOS8 系では、通常と同じように Safari が立ち上がります。
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // ...
+    NSError *error = nil;
+    NSDictionary *option = @{OEAOptionEnableInAppWebViewKey : @YES};
+    [[OEA sharedInstance] activateWithAppKey:@"<APP_KEY>" option:option error:&error];
+    // ...
+}
+```
+
+### OEAOptionFetchAdOnWiFiOnlyKey - WiFi 接続時のみ広告を読み込み、データ量を抑える
+WiFi 接続時のみ広告を読み込むことで、データ量を抑える事ができます。
+この設定を有効にするには、 `OEAOptionFetchAdOnWiFiOnlyKey` キーに対して `@YES` を設定して下さい。
+※ デフォルト値は @NO で、 4G/3G 環境でも広告を読み込みます。
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // ...
+    NSError *error = nil;
+    NSDictionary *option = @{OEAOptionFetchAdOnWiFiOnlyKey : @YES};
+    [[OEA sharedInstance] activateWithAppKey:@"<APP_KEY>" option:option error:&error];
+    // ...
+}
+```
