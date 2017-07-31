@@ -45,6 +45,7 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
     // ...
 }
 ```
+第2引数の `option` については、[設定可能なオプション](https://github.com/open8inc/open8-sdk-ios-example/wiki/OPEN8-Ad-Platform-SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#%E8%A8%AD%E5%AE%9A%E5%8F%AF%E8%83%BD%E3%81%AA%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3)をご参照ください。
 
 次に広告を取得し表示します。以下例では、`UITableViewController`を継承した`YourTableViewController`クラスで広告を取得しています。
 
@@ -145,7 +146,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 ※ デフォルト値は @NO で、 Safari が立ち上がります。
 ※ iOS9 で実装された `SFSafariViewController` を利用しています。 iOS8 系では、通常と同じように Safari が立ち上がります。
 
-```
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // ...
     NSError *error = nil;
@@ -160,7 +161,7 @@ WiFi 接続時のみ広告を読み込むことで、データ量を抑える事
 この設定を有効にするには、 `OEAOptionFetchAdOnWiFiOnlyKey` キーに対して `@YES` を設定して下さい。
 ※ デフォルト値は @NO で、 4G/3G 環境でも広告を読み込みます。
 
-```
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // ...
     NSError *error = nil;
