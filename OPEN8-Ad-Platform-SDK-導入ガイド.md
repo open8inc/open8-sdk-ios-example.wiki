@@ -158,7 +158,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
     // 現在のindexPathにおいて広告を表示すべきか判定を行います。
     // この例では-(BOOL)isAdCellAtIndexPath:メソッドで判定できるものとします。
     if ([self isAdCellAtIndexPath:indexPath]) {
-        return self.adProvider.height;
+        return self.adProvider.estimatedHeight;
     } else {
         // 広告以外のセルの高さを返します。
         return 44.f;
