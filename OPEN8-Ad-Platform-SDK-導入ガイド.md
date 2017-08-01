@@ -149,8 +149,8 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
     if ([self isAdCellAtIndexPath:indexPath]) {
         return self.adProvider.height;
     } else {
-        // 広告以外のセルの高さを返します。
-        return UITableViewAutomaticDimension;
+        // 広告以外のセルの高さを返します
+        ...
     }
 }
 
@@ -161,7 +161,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
         return self.adProvider.estimatedHeight;
     } else {
         // 広告以外のセルの高さを返します。
-        return 44.f;
+        ...
     }
 }
 ```
