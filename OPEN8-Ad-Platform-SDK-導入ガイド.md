@@ -139,6 +139,33 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
+### 広告の高さの設定
+広告の高さを指定するために、 `tableView:heightForRowAtIndexPath:` 及び `tableView:estimatedHeightForRowAtIndexPath:` メソッドの中で、該当行が広告だった場合に `adProvider.height` 及び `adProvider.estimatedHeight` を返すことで、広告の高さを指定することが出来ます。
+
+```objc
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    // 現在のindexPathにおいて広告を表示すべきか判定を行います。
+    // この例では-(BOOL)isAdCellAtIndexPath:メソッドで判定できるものとします。
+    if ([self isAdCellAtIndexPath:indexPath]) {
+        return self.adProvider.height;
+    } else {
+        // 広告以外のセルの高さを返します。
+        return UITableViewAutomaticDimension;
+    }
+}
+
+- (CGFloat)tableView:(UITableView *)tableView estimatedHeightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    // 現在のindexPathにおいて広告を表示すべきか判定を行います。
+    // この例では-(BOOL)isAdCellAtIndexPath:メソッドで判定できるものとします。
+    if ([self isAdCellAtIndexPath:indexPath]) {
+        return self.adProvider.height;
+    } else {
+        // 広告以外のセルの高さを返します。
+        return 44.f;
+    }
+}
+```
+
 ## 設定可能なオプション
 以下の設定は、アプリ起動時に行います。アプリの実行途中で変更することは出来ません。
 
