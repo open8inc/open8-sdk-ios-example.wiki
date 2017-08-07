@@ -199,3 +199,20 @@ WiFi 接続時のみ広告を読み込むことで、データ量を抑える事
     // ...
 }
 ```
+
+### 文字色・文字サイズの変更
+文字の色、文字サイズは以下の設定により変更が可能です。可読性の低い文字色、フォントにご注意下さい。
+
+```objc
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    // ...
+    // cellはOEAInfeedAdTableViewCellのインスタンスです。
+    cell.titleColor = [UIColor ...];
+    cell.titleFont = [UIFont ...];
+    cell.descriptionColor = [UIColor ...];
+    cell.descriptionFont = [UIFont ...];
+    cell.lpButtonColor = [UIColor ...];
+    cell.lpButonFont = [UIFont ...];
+    // ...
+}
+```
