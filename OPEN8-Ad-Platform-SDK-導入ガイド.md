@@ -14,11 +14,13 @@ iOS 8.0 以降に対応しています。
 ## CocoaPods での導入の流れ
 1. SDKをインストールします。
 2. フィードに広告を設定します。
+3. ATSの設定をします。
 
 ## ダウンロードして導入の流れ（準備中）
 1. SDKをダウンロードします。
 2. XcodeにSDK、必要なframeworkを追加します。
 3. フィードに広告を設定します。
+4. ATSの設定をします。
 
 # CocoaPodsでの導入の流れ
 ## SDKのインストール
@@ -139,8 +141,7 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-### 広告の高さの設定
-広告の高さを指定するために、 `tableView:heightForRowAtIndexPath:` 及び `tableView:estimatedHeightForRowAtIndexPath:` メソッドの中で、該当行が広告だった場合に `adProvider.height` 及び `adProvider.estimatedHeight` を返すことで、広告の高さを指定することが出来ます。
+`tableView:heightForRowAtIndexPath:`での広告セルの高さ指定には、`adProvider.height`をご利用下さい。また、`tableView:estimatedHeightForRowAtIndexPath:`を指定する場合、同様に`adProvider.estimatedHeight`がご利用いただけます。これらは表示する広告がない状態では値が高さの値は0になります。
 
 ```objc
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
