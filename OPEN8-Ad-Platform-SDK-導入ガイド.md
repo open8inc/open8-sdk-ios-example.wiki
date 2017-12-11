@@ -36,6 +36,8 @@ pod install
 ```
 
 ## フィードへ広告を設定
+
+#### キーの設定
 Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きます。
 `-(BOOL)application:didFinishLaunchingWithOptions:`で以下サンプルを例にSDKを初期化して下さい。`<APP_KEY>`には株式会社オープンエイトより発行されたAPP KEYを設定します。
 
@@ -49,7 +51,10 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
 ```
 第2引数の `option` については、[設定可能なオプション](https://github.com/open8inc/open8-sdk-ios-example/wiki/OPEN8-Ad-Platform-SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#%E8%A8%AD%E5%AE%9A%E5%8F%AF%E8%83%BD%E3%81%AA%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3)をご参照ください。
 
-次に広告を取得し表示します。以下例では、`UITableViewController`を継承した`YourTableViewController`クラスで広告を取得しています。
+次に広告を取得し表示します。以下例では、`UITableViewController`を継承した`YourTableViewController`クラスで広告を取得しています。  
+特に指定のない限り`UICollectionViewController`においても同様の手続きで実装が可能です。
+
+#### 広告取得用インスタンスの準備
 
 ```objc
 @import OPEN8Ad;
@@ -76,9 +81,12 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
 }
 ```
 
+#### セルの登録
+
 - 広告の取得は、実際に広告が表示される画面より前の画面で行うことができます。その場合、広告の画面が表示された時に、素早く広告を表示できます。
 
-この例では広告を表示する`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。
+この例では広告を表示する`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。  
+`UICollectionView`をご利用の場合は`OEAInfeedAdCollectionViewCell`を利用して下さい。
 ```objc
 // CellReuseIdentifer文字列を定義しています。
 static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
@@ -92,7 +100,10 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-`OEAInfeedAdTableViweCell`は`UITableViewCell`を継承した広告表示用のクラスです。 `-(UITableViewCell *)tableView:cellForRowAtIndexPath:`で生成し返して下さい。
+#### セルインスタンスの生成
+
+`UITableView`で広告を表示する場合、`OEAInfeedAdTableViweCell`が`UITableViewCell`を継承した広告表示用のクラスとなります。 `-(UITableViewCell *)tableView:cellForRowAtIndexPath:`で生成し返して下さい。  
+`UICollectionView`で広告を表示する場合、`OEAInfeedAdCollectionViewCell`が`UICollectionViewCell`を継承した広告表示用のクラスとなります。`-(UICollectionViewCell *)collectionView:cellForItemAtIndexPath:`で生成し返して下さい。  
 
 ```objc
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -120,8 +131,10 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-広告の取得にはサーバーとの通信が発生します。そのため、`- (UITableViewCell *)tableView:cellForRowAtIndexPath:`が呼び出された後に広告の準備が整うことがあります。
-広告取得の通知を`OEAInfeedAdProviderDelegate` プロトコルから受け取り、広告取得後に`TableView`をリロードして下さい。
+#### 広告表示のための再描画
+
+広告の取得にはサーバーとの通信が発生します。そのため、`- (UITableViewCell *)tableView:cellForRowAtIndexPath:`又は`- (UICollectionViewCell *)collectionView:cellForItemAtIndexPath:`が呼び出された後に広告の準備が整うことがあります。
+広告取得の通知を`OEAInfeedAdProviderDelegate` プロトコルから受け取り、広告取得後に`UITableView`もしくは`UICollectionView`をリロードして下さい。
 
 ```objc
 @interface YourTableViewController () <OEAInfeedAdProviderDelegate>
@@ -141,7 +154,9 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-`tableView:heightForRowAtIndexPath:`での広告セルの高さ指定には、`adProvider.height`をご利用下さい。また、`tableView:estimatedHeightForRowAtIndexPath:`を指定する場合、同様に`adProvider.estimatedHeight`がご利用いただけます。これらは表示する広告がない状態では値が高さの値は0になります。
+#### セルの高さ指定(UITableView)
+
+`tableView:heightForRowAtIndexPath:`での広告セルの高さ指定には、`adProvider.height`をご利用下さい。また、`tableView:estimatedHeightForRowAtIndexPath:`を指定する場合、同様に`adProvider.estimatedHeight`がご利用いただけます。これらは表示する広告がない状態では0を返します。
 
 ```objc
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
