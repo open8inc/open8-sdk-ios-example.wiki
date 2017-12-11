@@ -3,7 +3,8 @@
 本ドキュメントではOPEN8 Ad Platform SDKを導入し広告を表示するまでの手順をご説明します。
 
 # 対応環境
-iOS 8.0 以降に対応しています。
+iOS 8.0 以降に対応しています。  
+※本広告の高さは表示される広告により都度変わります。そのためOEAInfeedAdCollectionViewCellを利用する場合、iOS 8.0, 9.0では高さの設定方法によっては正しく表示されないケースがございます。ご注意下さい。
 
 # 必要環境
 - Objective-C又はSwiftで開発されたiOS8.0以降対応のアプリ
@@ -100,10 +101,9 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-#### セルインスタンスの生成
+#### セルインスタンスの生成(UITableView)
 
 `UITableView`で広告を表示する場合、`OEAInfeedAdTableViweCell`が`UITableViewCell`を継承した広告表示用のクラスとなります。 `-(UITableViewCell *)tableView:cellForRowAtIndexPath:`で生成し返して下さい。  
-`UICollectionView`で広告を表示する場合、`OEAInfeedAdCollectionViewCell`が`UICollectionViewCell`を継承した広告表示用のクラスとなります。`-(UICollectionViewCell *)collectionView:cellForItemAtIndexPath:`で生成し返して下さい。  
 
 ```objc
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -131,6 +131,35 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
+#### セルインスタンスの生成(UICollectionView)
+
+`UICollectionView`で広告を表示する場合、`OEAInfeedAdCollectionViewCell`が`UICollectionViewCell`を継承した広告表示用のクラスとなります。`-(UICollectionViewCell *)collectionView:cellForItemAtIndexPath:`で生成し返して下さい。  
+
+```objc
+- (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
+    UICollectionViewCell *cell;
+    // 現在のindexPathにおいて広告を表示すべきか判定を行います。
+    // この例では-(BOOL)isAdCellAtIndexPath:メソッドで判定できるものとします。
+    if ([self isAdCellAtIndexPath:indexPath]) {
+        // 広告の表示処理を行うため、登録されている広告セルを取得します。
+        cell = [collectionView dequeueReusableCellWithReuseIdentifier:kAdCellIdentifier
+                                                         forIndexPath:indexPath];
+        // 広告が準備できているため、表示設定をします。
+        [self.manager bindAdProvider:self.adProvider
+                              toCell:(OEAInfeedAdCollectionViewCell *)cell
+                    onCollectionView:self.collectionView];
+        // 広告がない場合、セルを非表示にします。
+        cell.hidden = (self.adProvider.ad == nil);
+    }
+    else {
+        // 広告以外のセルの処理を行って下さい。
+        cell = [collectionView dequeueReusableCellWithIdentifier:@"CellIdentifier"
+                                                    forIndexPath:indexPath];
+        // ...
+    }
+    return cell;
+}
+```
 #### 広告表示のための再描画
 
 広告の取得にはサーバーとの通信が発生します。そのため、`- (UITableViewCell *)tableView:cellForRowAtIndexPath:`又は`- (UICollectionViewCell *)collectionView:cellForItemAtIndexPath:`が呼び出された後に広告の準備が整うことがあります。
