@@ -86,8 +86,8 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
 
 - 広告の取得は、実際に広告が表示される画面より前の画面で行うことができます。その場合、広告の画面が表示された時に、素早く広告を表示できます。
 
-この例では広告を表示する`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。  
-`UICollectionView`をご利用の場合は`OEAInfeedAdCollectionViewCell`を利用して下さい。
+この例では広告を表示する`UITableView`に`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。  
+`UICollectionView`をご利用の場合、`OEAInfeedAdCollectionViewCell`をご登録下さい。  
 ```objc
 // CellReuseIdentifer文字列を定義しています。
 static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
@@ -153,8 +153,8 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
     }
     else {
         // 広告以外のセルの処理を行って下さい。
-        cell = [collectionView dequeueReusableCellWithIdentifier:@"CellIdentifier"
-                                                    forIndexPath:indexPath];
+        cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"CellIdentifier"
+                                                         forIndexPath:indexPath];
         // ...
     }
     return cell;
