@@ -4,7 +4,6 @@
 
 # 対応環境
 iOS 8.0 以降に対応しています。  
-※本広告の高さは表示される広告により都度変わります。そのためOEAInfeedAdCollectionViewCellを利用する場合、iOS 8.0, 9.0では高さの設定方法によっては正しく表示されないケースがございます。ご注意下さい。
 
 # 必要環境
 - Objective-C又はSwiftで開発されたiOS8.0以降対応のアプリ
@@ -65,7 +64,7 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
 // 広告取得で必要なオブジェクトをプロパティで保持しています。
 @property (nonatomic, strong) id <OEAInfeedAdManagerProtocol> manager;
 // 1 つの AdProvider は 1 つの広告枠に対応しています。
-// 広告枠が複数ある場合、ここを配列にして複数の AdProvider インスタンスを持つ必要があります。
+// 広告枠が複数ある場合、ここを配列にして複数の AdProvider インスタンスを持ちます。
 @property (nonatomic, strong) id <OEAInfeedAdProviderProtocol> adProvider;
 
 @end
@@ -77,14 +76,15 @@ Xcodeのプロジェクトを開き、`AppDelegate.m` ファイルを開きま�
     // 広告取得用のオブジェクトを生成します。
     self.manager = [[OEA sharedInstance] createAdManager];
     self.adProvider = [self.manager createAdProvider];
-    // OPEN8よりエリアの指定があった場合は、以下のように設定して下さい。
+    // OPEN8よりエリアの指定があった場合は、上のcreateAdProviderに変わり
+    // 以下のcreateAdProviderWithを利用して設定して下さい。 
     // self.adProvider = [self.manager createAdProviderWithArea:@"指定されたエリア名"];
 }
 ```
 
-#### セルの登録
-
 - 広告の取得は、実際に広告が表示される画面より前の画面で行うことができます。その場合、広告の画面が表示された時に、素早く広告を表示できます。
+
+#### セルの登録
 
 この例では広告を表示する`UITableView`に`OEAInfeedAdTableViewCell`クラスを予め登録します。登録は適宜必要に応じて行って下さい。  
 `UICollectionView`をご利用の場合、`OEAInfeedAdCollectionViewCell`をご登録下さい。  
@@ -212,11 +212,10 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 ```
 
 ## 設定可能なオプション
-以下の設定は、アプリ起動時に行います。アプリの実行途中で変更することは出来ません。
 
-### OEAOptionEnableInAppWebViewKey
-広告の詳細ページや info ページを表示する際、Safari を立ち上げる代わりにアプリ内ブラウザを使用する事ができます。  
-この設定を有効にするには、`OEAOptionEnableInAppWebViewKey` キーに対して `@YES` を設定して下さい。  
+### アプリ内ブラウザ（WebView）
+アプリ内ブラウザ（WebView）を使用し 、ユーザーがブラウザを開くリンクをタップした時に、OSのデフォルトとして設定されたブラウザ（Safari）にアプリを切り替えずに、アプリ内でウェブページを表示することが可能です。この設定を有効にするには、OEAOptionEnableInAppWebViewKey キーに対して @YES を設定して下さい。
+  
 ※ デフォルト値は @NO で、 Safari が立ち上がります。  
 ※ iOS9 で実装された `SFSafariViewController` を利用しています。 iOS8 系では、通常と同じように Safari が立ち上がります。  
 
@@ -230,10 +229,11 @@ static NSString * const kAdCellIdentifier = @"AdCellIdentifier";
 }
 ```
 
-### OEAOptionFetchAdOnWiFiOnlyKey
+### WiFi接続時のみデータダウンロード
 WiFi 接続時のみ広告を読み込むことで、データ量を抑える事ができます。  
 この設定を有効にするには、 `OEAOptionFetchAdOnWiFiOnlyKey` キーに対して `@YES` を設定して下さい。  
 ※ デフォルト値は @NO で、 4G/3G 環境でも広告を読み込みます。  
+※ 広告データを読み込めていない場合は、広告は表示されません。
 
 ```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -246,7 +246,7 @@ WiFi 接続時のみ広告を読み込むことで、データ量を抑える事
 ```
 
 ### 文字色・文字サイズの変更
-文字の色、文字サイズは以下の設定により変更が可能です。可読性の低い文字色、フォントにご注意下さい。
+文字の色、文字サイズは以下の設定により変更が可能です。可読性の低い文字色、フォントにご注意下さい。広告枠全体の背景色の設定は通常通りcell.backgroundColorより行って下さい。
 
 ```objc
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -261,3 +261,6 @@ WiFi 接続時のみ広告を読み込むことで、データ量を抑える事
     // ...
 }
 ```
+
+## 注意事項
+- 本広告の高さは表示される広告により都度変わります。そのためOEAInfeedAdCollectionViewCellを利用する場合、iOS 8.0, 9.0では高さの設定方法次第で正しく表示されないケースがございますのでご注意下さい。
