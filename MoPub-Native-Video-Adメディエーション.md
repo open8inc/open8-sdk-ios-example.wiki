@@ -17,7 +17,7 @@ iOS 8.0以上に対応しています。
 1. OPEN8.framework.zipをダウンロードします。  
     https://github.com/open8inc/open8-sdk-ios-example/releases/tag/v1.1.1  
 1. Podfileを開き、以下のように記載します。    
-    `pod 'OPEN8Ad', :path => '＜Zipファイルへのパス＞'`  
+    `pod 'OPEN8Ad', :path => '＜ダウンロードしたZipファイルへのパス＞'`  
 1. インストールします  
     `$ pod install`
 
