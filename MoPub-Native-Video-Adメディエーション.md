@@ -52,7 +52,7 @@ Xcodeのプロジェクトを開き、AppDelegate.m ファイルを開きます�
     MOPUBNativeVideoAdRendererSettings *nativeVideoAdSettings = [[MOPUBNativeVideoAdRendererSettings alloc] init];
     nativeVideoAdSettings.renderingViewClass = [<#OEASampleRenderView#> class];
     nativeVideoAdSettings.viewSizeHandler = ^(CGFloat maximumWidth) {
-        return CGSizeMake(<#Width#>, <#Height>);
+        return CGSizeMake(<#Width#>, <#Height#>);
     };
     
     NSMutableArray * configurations = [[NSMutableArray alloc] init];
