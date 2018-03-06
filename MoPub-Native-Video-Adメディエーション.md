@@ -50,9 +50,9 @@ Xcodeのプロジェクトを開き、AppDelegate.m ファイルを開きます�
     MPNativeAdRequestTargeting *targeting = [MPNativeAdRequestTargeting targeting];
     
     MOPUBNativeVideoAdRendererSettings *nativeVideoAdSettings = [[MOPUBNativeVideoAdRendererSettings alloc] init];
-    nativeVideoAdSettings.renderingViewClass = [OEASampleRenderView class];
+    nativeVideoAdSettings.renderingViewClass = [<#OEASampleRenderView#> class];
     nativeVideoAdSettings.viewSizeHandler = ^(CGFloat maximumWidth) {
-        return CGSizeMake(maximumWidth, 312.0f);
+        return CGSizeMake(<#Width#>, <#Height>);
     };
     
     NSMutableArray * configurations = [[NSMutableArray alloc] init];
@@ -63,6 +63,6 @@ Xcodeのプロジェクトを開き、AppDelegate.m ファイルを開きます�
     
     self.placer = [MPTableViewAdPlacer placerWithTableView:self.tableView viewController:self rendererConfigurations:@[nativeVideoConfig]];
     self.placer.delegate = self;
-    [self.placer loadAdsForAdUnitID:kMoPubApiKey targeting:targeting];
+    [self.placer loadAdsForAdUnitID:<#MoPub API Key#> targeting:targeting];
 }
 ```
