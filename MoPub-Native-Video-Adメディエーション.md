@@ -15,7 +15,7 @@ iOS 8.0以上に対応しています。
 ### SDKをインストールします
 ※プライベートβ版につき、本バージョンはまだCocoapodレポジトリには載っていません。本公開までは以下の方法でインストールをお願いします。  
 1. OPEN8.framework.zipをダウンロードします。  
-    https://github.com/open8inc/open8-sdk-ios-example/releases/tag/v1.1.1  
+    https://github.com/open8inc/open8-sdk-ios-example/releases/tag/v1.1.4  
 1. Podfileを開き、以下のように記載します。    
     `pod 'OPEN8Ad', :path => '＜ダウンロードしたZipファイルへのパス＞'`  
 1. インストールします  
@@ -23,7 +23,7 @@ iOS 8.0以上に対応しています。
 
 ### OPEN8 Adを初期化するコードをAppDelegate.mに追加します
 Xcodeのプロジェクトを開き、AppDelegate.m ファイルを開きます。 `-(BOOL)application:didFinishLaunchingWithOptions:` で以下サンプルを例にSDKを初期化して下さい。<APP_KEY>には株式会社オープンエイトより発行されたAPP KEYを設定します。
-```
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // ...
     NSError *error = nil;
@@ -33,8 +33,32 @@ Xcodeのプロジェクトを開き、AppDelegate.m ファイルを開きます�
 ```
 ### MoPubとのアダプターファイルを設置します
 
-[こちらのURL](https://github.com/open8inc/open8-sdk-ios-example/releases/tag/v1.1.1)にあるOEANativeCustomEvent, OEASampleRendererViewを組込んで下さい。  
+[こちらのURL](https://github.com/open8inc/open8-sdk-ios-example/releases/tag/v1.1.4)にあるOEANativeCustomEvent, OEASampleRendererViewを組込んで下さい。  
 
 ### TableViewへの表示
-下記MoPub SDKのサンプルを参考にTableView等にNative Video Adご導入下さい。
-https://github.com/mopub/mopub-ios-sdk/blob/master/MoPubSampleApp/Controllers/MPNativeAdPlacerTableViewController.m
+下記MoPub SDKの[サンプルクラス](https://github.com/mopub/mopub-ios-sdk/blob/master/MoPubSampleApp/Controllers/MPNativeAdPlacerTableViewController.m)を参考にTableView等にNative Video Adをご導入下さい。  
+  
+(参考：`MPTableViewAdPlacer`のセットアップ方法)
+```objc
+#pragma mark - AdPlacer
+
+- (void)setupAdPlacer {
+    MPNativeAdRequestTargeting *targeting = [MPNativeAdRequestTargeting targeting];
+    
+    MOPUBNativeVideoAdRendererSettings *nativeVideoAdSettings = [[MOPUBNativeVideoAdRendererSettings alloc] init];
+    nativeVideoAdSettings.renderingViewClass = [OEASampleRenderView class];
+    nativeVideoAdSettings.viewSizeHandler = ^(CGFloat maximumWidth) {
+        return CGSizeMake(maximumWidth, 312.0f);
+    };
+    
+    NSMutableArray * configurations = [[NSMutableArray alloc] init];
+    
+    MPNativeAdRendererConfiguration *nativeVideoConfig = [MOPUBNativeVideoAdRenderer rendererConfigurationWithRendererSettings:nativeVideoAdSettings];
+    nativeVideoConfig.supportedCustomEvents = @[@"OEANativeCustomEvent"];
+    [configurations addObject:nativeVideoConfig];
+    
+    self.placer = [MPTableViewAdPlacer placerWithTableView:self.tableView viewController:self rendererConfigurations:@[nativeVideoConfig]];
+    self.placer.delegate = self;
+    [self.placer loadAdsForAdUnitID:kMoPubApiKey targeting:targeting];
+}
+```
